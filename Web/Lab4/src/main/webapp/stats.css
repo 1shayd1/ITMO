@@ -1,0 +1,50 @@
+.danger-btn {
+    padding: 8px;
+    border: 1px solid #FF0000;
+    border-radius: 4px;
+    background: #fff0f0;
+    color: #FF0000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.danger-btn:hover {
+    background: #ffdede;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal h3 {
+    margin: 0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.modal-actions form {
+    margin: 0;
+}

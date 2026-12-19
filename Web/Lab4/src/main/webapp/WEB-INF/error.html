@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <title th:text="${status}">Error</title>
+</head>
+<body>
+<header th:text="${student}"></header>
+<div class="result-card">
+    <h2 th:text="${status} + ' — ' + ${title}">404 — Not found</h2>
+    <p th:text="${message}">Something went wrong</p>
+    <a class="back-link" th:href="@{/main}">← To the form</a>
+</div>
+</body>
+</html>

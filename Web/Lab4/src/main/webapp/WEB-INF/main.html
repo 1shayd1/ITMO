@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <script type="module" th:src="@{/script.js}"></script>
+    <title>Web Lab 4</title>
+</head>
+<body>
+<header th:text="${student}"></header>
+
+<div class="main">
+    <div class="left-section">
+        <form class="input-block" th:action="@{/check}" method="get">
+            <div>
+                <span>Field X</span>
+                <button type="button" class="x-btn"
+                        th:each="i : ${#numbers.sequence(-5, 3)}"
+                        th:value="${i}" th:text="${i}">0</button>
+                <input type="hidden" name="x" id="x-input">
+            </div>
+
+            <div>
+                <label for="y-text">Field Y</label>
+                <input type="text" id="y-text" name="y" placeholder="Y ∈ (-5; 5)">
+            </div>
+
+            <div>
+                <label for="r-select">Field R</label>
+                <select id="r-select" name="r">
+                    <option value="" selected>—</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+
+            <button type="submit">Check</button>
+            <div id="error" th:text="${badInput}"></div>
+        </form>
+
+        <div class="canvas-section">
+            <canvas height="460" width="460" id="canvas"></canvas>
+        </div>
+    </div>
+
+    <div class="table-right">
+        <div class="table-scroll">
+            <table>
+                <caption>Target shot stats</caption>
+                <thead>
+                <tr>
+                    <th>X</th><th>Y</th><th>R</th><th>Is Hit</th><th>Date, Time</th><th>Working Time</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="res : ${results}"
+                    th:data-x="${res.x}"
+                    th:data-y="${res.y}"
+                    th:data-r="${res.r}"
+                    th:data-hit="${res.hit}">
+                    <td th:text="${res.x}">0</td>
+                    <td th:text="${res.y}">0</td>
+                    <td th:text="${res.r}">0</td>
+                    <td th:text="${res.hit}">false</td>
+                    <td th:text="${res.time}">—</td>
+                    <td th:text="${res.workTime}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <a class="back-link" th:href="@{/}">Statistics</a>
+    </div>
+</div>
+</body>
+</html>

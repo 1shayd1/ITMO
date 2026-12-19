@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/stats.css}">
+    <script th:src="@{/stats.js}"></script>
+    <title>Statistics</title>
+</head>
+<body>
+<header th:text="${student}"></header>
+
+<div class="result-card">
+    <table class="result-table">
+        <caption>Statistics</caption>
+        <tr><th>Total points</th><td th:text="${total}">0</td></tr>
+        <tr><th>Hits</th><td class="hit" th:text="${hits}">0</td></tr>
+        <tr><th>Misses</th><td class="miss" th:text="${misses}">0</td></tr>
+        <tr><th>Last cleared</th><td th:text="${lastClear} ?: 'never'">never</td></tr>
+    </table>
+
+    <button type="button" id="clear-open" class="danger-btn">Clear all points</button>
+    <a class="back-link" th:href="@{/main}">To the form →</a>
+</div>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title">Clear all points?</h3>
+        <p>All points will be deleted. This cannot be undone.</p>
+        <div class="modal-actions">
+            <button type="button" id="clear-cancel" class="back-link">Cancel</button>
+            <form th:action="@{/clear}" method="post">
+                <button type="submit" class="danger-btn">Clear</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
